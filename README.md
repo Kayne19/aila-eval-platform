@@ -582,3 +582,7 @@ For the SSM controller:
 - `controller.type` must be `"ssm"`
 - `controller.aws_region` is the region where instances run
 - `controller.command_timeout_seconds` controls how long the harness waits for an SSM shell command to complete; `600` is the default
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
