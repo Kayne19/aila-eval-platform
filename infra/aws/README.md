@@ -14,7 +14,7 @@ The harness resolves the active AWS profile in this order:
 2. `AWS_PROFILE` — standard AWS SDK env var
 3. boto3 default credential chain (instance role, `~/.aws/credentials`, etc.)
 
-Set `EVAL_HARNESS_AWS_PROFILE` in `eval-harness/.env` when you need the harness to use a named profile without disturbing other tools that read `AWS_PROFILE`.
+Set `EVAL_HARNESS_AWS_PROFILE` in `.env` when you need the harness to use a named profile without disturbing other tools that read `AWS_PROFILE`.
 
 The resolved profile name and region are logged at harness startup so operators can confirm which identity is in use.
 
@@ -37,7 +37,7 @@ The harness does not auto-run interactive `aws sso login`. It prints the exact c
 
 ## Required AWS Inputs
 
-- `AWS_REGION` (or `EVAL_HARNESS_AWS_REGION` in `eval-harness/.env`)
+- `AWS_REGION` (or `EVAL_HARNESS_AWS_REGION` in `.env`)
 - subnet with outbound access for SSM registration
 - security group set appropriate for outbound-only instances
 - IAM instance profile with `AmazonSSMManagedInstanceCore`

@@ -55,7 +55,7 @@ def _database_error_response(message: str, status_code: int = 503) -> JSONRespon
         "message": message,
         "configured_database_url": _redact_database_url(configured_url),
         "hint": (
-            "Set EVAL_HARNESS_DATABASE_URL in eval-harness/.env, ensure the "
+            "Set EVAL_HARNESS_DATABASE_URL in .env, ensure the "
             "database server is running, then call POST /api/v1/admin/init-db."
         ),
     }

@@ -301,14 +301,13 @@ When the proxy cannot produce a meaningful reply (empty content, no tool calls, 
 ## Project Layout
 
 ```text
-eval-harness/
-  Back-end/
-    eval_harness/             Python package (engine)
-    api/                      FastAPI control center
-    tests/                    Harness tests
-  Front-end/                  Vite + React + TypeScript control center UI
-  examples/                   Config and request templates
-  infra/aws/                  AWS and AMI/operator notes
+Back-end/
+  eval_harness/             Python package (engine)
+  api/                      FastAPI control center
+  tests/                    Harness tests
+Front-end/                  Vite + React + TypeScript control center UI
+examples/                   Config and request templates
+infra/aws/                  AWS and AMI/operator notes
 ```
 
 ## Control Center (new)
@@ -346,7 +345,7 @@ python ../run_eval_harness.py verify-scenario --group-id demo-setup
 
 Place env vars in:
 
-- [eval-harness/.env](eval-harness/.env)
+- [.env](.env)
 
 The CLI and `python ../run_dev.py --eval-only` / `--eval-harness` autoload that
 file from the harness root.
@@ -381,9 +380,9 @@ The harness uses the Auth0 client-credentials grant, with one M2M application pe
    - `eval-magi-lite`
    - `eval-magi-full`
 2. Under each application's APIs tab, authorize it for the backend API audience (the value in `AUTH0_AUDIENCE` on the backend).
-3. Copy each application's `client_id` and `client_secret` into `eval-harness/.env`.
+3. Copy each application's `client_id` and `client_secret` into `.env`.
 
-**Required env vars in `eval-harness/.env`:**
+**Required env vars in `.env`:**
 
 ```
 EVAL_HARNESS_REGULAR_CLIENT_ID=<set-me>
@@ -398,7 +397,7 @@ These are referenced from the example configs via `env:EVAL_HARNESS_*` placehold
 
 **Token lifecycle:** the harness caches each token and re-fetches it automatically when it is within `refresh_skew_seconds` (default 60) of expiry. Long benchmark runs survive token-expiry boundaries without intervention.
 
-**Rotating a client secret:** update the secret in the Auth0 Dashboard, then update the corresponding `EVAL_HARNESS_*_CLIENT_SECRET` in `eval-harness/.env`. The running harness picks up the new secret on the next token refresh cycle. No benchmark restart is needed mid-run as long as the old secret is still valid when the harness last fetched a token.
+**Rotating a client secret:** update the secret in the Auth0 Dashboard, then update the corresponding `EVAL_HARNESS_*_CLIENT_SECRET` in `.env`. The running harness picks up the new secret on the next token refresh cycle. No benchmark restart is needed mid-run as long as the old secret is still valid when the harness last fetched a token.
 
 Initialize the eval-harness schema:
 
@@ -566,11 +565,11 @@ For the `openai_chatgpt` subject adapter:
 
 See:
 
-- [aws_ai_linux_assistant_config.json](eval-harness/examples/aws_ai_linux_assistant_config.json)
-- [aws_ai_linux_assistant_vs_chatgpt_config.json](eval-harness/examples/aws_ai_linux_assistant_vs_chatgpt_config.json)
-- [general_linux_troubleshooting_request.json](eval-harness/examples/planner_requests/general_linux_troubleshooting_request.json)
-- [nginx_recovery_request.json](eval-harness/examples/planner_requests/nginx_recovery_request.json)
-- [nginx_service_repair.json](eval-harness/examples/scenarios/nginx_service_repair.json)
+- [aws_ai_linux_assistant_config.json](examples/aws_ai_linux_assistant_config.json)
+- [aws_ai_linux_assistant_vs_chatgpt_config.json](examples/aws_ai_linux_assistant_vs_chatgpt_config.json)
+- [general_linux_troubleshooting_request.json](examples/planner_requests/general_linux_troubleshooting_request.json)
+- [nginx_recovery_request.json](examples/planner_requests/nginx_recovery_request.json)
+- [nginx_service_repair.json](examples/scenarios/nginx_service_repair.json)
 
 For the AWS backend:
 

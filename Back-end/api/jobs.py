@@ -17,7 +17,7 @@ JobFn = Callable[[], Awaitable[None]]
 # Lightweight config loader (trimmed-down mirror of cli._load_resolved_config)
 # ---------------------------------------------------------------------------
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]  # eval-harness/
+PROJECT_ROOT = Path(__file__).resolve().parents[2]  # repo root
 
 
 def _load_json(path: str | Path) -> dict[str, Any]:

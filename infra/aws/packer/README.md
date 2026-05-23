@@ -43,14 +43,14 @@ Prerequisites:
 One-time IAM setup:
 
 ```bash
-cd eval-harness/infra/aws/packer/iam
+cd infra/aws/packer/iam
 bash setup-iam.sh
 ```
 
 Manual build:
 
 ```bash
-cd eval-harness/infra/aws/packer
+cd infra/aws/packer
 cp variables.pkrvars.hcl.example variables.pkrvars.hcl
 packer init .
 packer build \
